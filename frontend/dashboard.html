@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | HabitFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="dashboard-page">
+    <div class="app-shell">
+      <nav class="navbar">
+        <div>
+          <p class="eyebrow">HabitFlow</p>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="nav-actions">
+          <a href="#dashboard" class="nav-link">Dashboard</a>
+          <button id="openHabitModal" class="primary-button small-button" type="button">Add Habit</button>
+          <button id="themeToggle" class="ghost-button" type="button">Dark Mode</button>
+          <button id="logoutButton" class="ghost-button" type="button">Logout</button>
+        </div>
+      </nav>
+
+      <main class="dashboard-grid">
+        <section class="hero-card">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h2 id="welcomeMessage">Keep the streak alive.</h2>
+            <p id="progressText" class="muted-text">Loading your progress...</p>
+          </div>
+          <div class="progress-ring-card">
+            <span class="progress-label">Progress</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+        </section>
+
+        <section class="toolbar-card">
+          <div class="toolbar-group">
+            <label class="toolbar-label" for="searchInput">Search habits</label>
+            <input id="searchInput" type="search" placeholder="Search by title" />
+          </div>
+          <div class="toolbar-group">
+            <label class="toolbar-label" for="categoryFilter">Filter by category</label>
+            <select id="categoryFilter">
+              <option value="All">All</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="summary-grid">
+          <article class="summary-card">
+            <span>Total Habits</span>
+            <strong id="totalHabits">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>Completed Today</span>
+            <strong id="completedToday">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>Remaining</span>
+            <strong id="remainingToday">0</strong>
+          </article>
+        </section>
+
+        <section class="card-panel">
+          <div class="panel-heading">
+            <h3>Your Habits</h3>
+          </div>
+          <div id="habitsContainer" class="habits-grid"></div>
+        </section>
+
+        <section class="card-panel analytics-panel">
+          <div class="panel-heading">
+            <h3>Analytics</h3>
+          </div>
+          <div class="analytics-grid">
+            <div class="chart-card">
+              <h4>Weekly Completion</h4>
+              <canvas id="weeklyChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <h4>Monthly Completion</h4>
+              <canvas id="monthlyChart"></canvas>
+            </div>
+            <div class="chart-card">
+              <h4>Streak Overview</h4>
+              <canvas id="streakChart"></canvas>
+            </div>
+            <div class="stats-card">
+              <h4>Totals</h4>
+              <p id="analyticsCompleted">Completed logs: 0</p>
+              <p id="analyticsHabits">Habits tracked: 0</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <section id="habitModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="panel-header">
+          <h3 id="modalTitle">Add Habit</h3>
+          <button id="closeHabitModal" class="ghost-button" type="button">Close</button>
+        </div>
+        <form id="habitForm" class="habit-form">
+          <input type="hidden" id="habitId" />
+          <label>
+            <span>Title</span>
+            <input type="text" id="habitTitle" placeholder="Read 20 pages" required />
+          </label>
+          <label>
+            <span>Description</span>
+            <textarea id="habitDescription" rows="4" placeholder="Optional details"></textarea>
+          </label>
+          <label>
+            <span>Category</span>
+            <input type="text" id="habitCategory" placeholder="Health, Study, Work..." required />
+          </label>
+          <button type="submit" class="primary-button">Save Habit</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="spinner" class="spinner-overlay hidden">
+      <div class="spinner"></div>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>

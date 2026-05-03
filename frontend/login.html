@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | HabitFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="auth-page">
+    <div class="background-orb background-orb-one"></div>
+    <div class="background-orb background-orb-two"></div>
+    <main class="auth-shell">
+      <section class="auth-panel brand-panel">
+        <p class="eyebrow">HabitFlow</p>
+        <h1>Build momentum one day at a time.</h1>
+        <p class="auth-copy">
+          Track daily wins, protect your streaks, and see your progress with a calm, focused dashboard.
+        </p>
+      </section>
+
+      <section class="auth-panel form-panel">
+        <div class="panel-header">
+          <h2>Welcome back</h2>
+          <button id="themeToggle" class="ghost-button" type="button">Toggle theme</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>
+            <span>Email</span>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="password" placeholder="Enter your password" required />
+          </label>
+          <button type="submit" class="primary-button">Login</button>
+        </form>
+
+        <p class="auth-footer">
+          New here?
+          <a href="/signup.html">Create an account</a>
+        </p>
+      </section>
+    </main>
+
+    <div id="spinner" class="spinner-overlay hidden">
+      <div class="spinner"></div>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>
